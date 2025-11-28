@@ -1,0 +1,224 @@
+# 新词监控工具配置文件示例
+# 复制此文件为 config.yaml 并填入真实配置
+
+# 监控平台配置
+platforms:
+  reddit:
+    enabled: true
+    subreddits:
+      - popular
+      - GoogleTrends
+      - InternetIsBeautiful
+      - AdoptMeRBX
+    # Reddit API配置（可选，如果不配置则使用.json接口）
+    api:
+      client_id: ""
+      client_secret: ""
+      user_agent: "TrendMonitor/1.0"
+    # 使用.json接口（无需API密钥）
+    use_json_api: true
+    top_posts_limit: 20
+    time_filter: "day"  # hour, day, week, month, year, all
+
+  youtube:
+    enabled: true
+    # YouTube Data API v3密钥
+    api_key: ""
+    region_code: "US"  # 地区代码
+    max_results: 25
+    # 视频分类ID（可选）
+    # 10: Music, 20: Gaming, 24: Entertainment, etc.
+    category_ids: []
+
+  tiktok:
+    enabled: true
+    # TikTok Creative Center URL
+    creative_center_url: "https://ads.tiktok.com/business/creativecenter/inspiration/popular/hashtag/pc/en"
+    # 使用Playwright（推荐）或Selenium
+    use_playwright: true
+    headless: true
+    wait_timeout: 30000  # 毫秒
+
+  twitter:
+    enabled: true
+    # 使用第三方聚合网站（Trends24.in）
+    trends24_url: "https://trends24.in/united-states/"
+    # 或者使用Twitter API（需要付费）
+    api:
+      bearer_token: ""
+
+  # Roblox 游戏监控
+  rolimons:
+    enabled: true
+    # 监控关键词（游戏类型）
+    keywords:
+      - brainrot
+      - rng
+      - tycoon
+      - find the
+      - obtain
+      - simulator
+    # 最小增长率（倍数，如 5.0 表示 500%）
+    min_growth_rate: 5.0
+    # 最小在线人数
+    min_players: 100
+
+  tiktok_roblox:
+    enabled: true
+    # 搜索关键词
+    search_keywords:
+      - roblox codes
+      - roblox new game
+      - roblox codes 2024
+      - roblox game codes
+    # 游戏关键词过滤
+    game_keywords:
+      - brainrot
+      - rng
+      - tycoon
+      - find the
+      - obtain
+      - simulator
+      - skibidi
+      - sigma
+      - alpha
+      - omega
+    # 时间过滤
+    time_filter: "past_24_hours"
+
+  google_trends:
+    enabled: true
+    # 基础关键词
+    base_keywords:
+      - roblox codes
+      - roblox new game
+      - roblox codes 2024
+    # 地区代码
+    region: "united_states"
+    hl: "en-US"
+    tz: 360
+
+  # 梗雷达系统 - 新平台
+  knowyourmeme:
+    enabled: true
+    # KnowYourMeme 新条目监控
+
+  discord:
+    enabled: false
+    # Discord Bot Token（需要创建 Bot）
+    bot_token: ""
+    # 监控的频道 ID 列表
+    channel_ids: []
+
+# LLM 配置（用于 meme 分类和选品分析）
+llm:
+  # OpenAI API Key（可选，用于更准确的 meme 分类）
+  api_key: ""
+  # 提供商: openai 或 anthropic
+  provider: "openai"
+  # 如果未配置 LLM，将使用规则-based 分类
+
+# Google Trends 选品机器人配置
+niche_hunter:
+  enabled: true
+  # 地区设置
+  hl: "en-US"
+  tz: 360
+  # 请求延迟（防封）
+  delay_min: 10  # 最小延迟（秒）
+  delay_max: 20  # 最大延迟（秒）
+  # 历史记录天数（用于去重）
+  history_days: 30
+  
+  # AI 分析配置
+  ai:
+    provider: "openai"  # openai 或 gemini
+    api_key: ""  # OpenAI 或 Gemini API Key
+    model: "gpt-4o-mini"  # OpenAI 模型
+  
+  # 飞书多维表格配置
+  feishu:
+    # 飞书自建应用
+    app_id: ""
+    app_secret: ""
+    # 多维表格 Base Token
+    base_token: ""
+    # 表 ID
+    config_table_id: ""  # 词根配置表
+    opportunities_table_id: ""  # 选品机会表
+  
+  # 定时任务
+  scheduler:
+    run_time: "08:00"  # 每天运行时间
+
+# NLP关键词提取配置
+nlp:
+  method: "keybert"  # keybert 或 yake
+  keyphrase_ngram_range: [1, 2]  # 提取1-2个词的短语
+  top_n: 10  # 每个文档提取前N个关键词
+  min_score: 0.3  # 最低相似度分数
+  stop_words: "english"  # 停用词语言
+
+# 过滤规则
+filters:
+  # 通用词黑名单（会被过滤）
+  blacklist:
+    - "video"
+    - "check"
+    - "new"
+    - "see"
+    - "watch"
+    - "click"
+    - "link"
+    - "subscribe"
+    - "follow"
+    - "like"
+    - "comment"
+    - "share"
+  # 最小词长度
+  min_word_length: 3
+  # 最小出现频率（在多个平台出现才认为是热词）
+  min_occurrence: 2
+
+# 通知推送配置
+notifications:
+  telegram:
+    enabled: false
+    bot_token: ""
+    chat_id: ""
+  
+  discord:
+    enabled: false
+    webhook_url: ""
+  
+  feishu:
+    enabled: false
+    webhook_url: ""
+  
+  dingtalk:
+    enabled: false
+    webhook_url: ""
+
+# 调度配置
+scheduler:
+  # 运行频率（cron格式）
+  cron: "0 */6 * * *"  # 每6小时运行一次
+  # 或者使用简单格式
+  interval_hours: 6
+
+# 数据存储
+storage:
+  # 是否保存历史数据
+  save_history: true
+  # 数据文件路径
+  data_dir: "./data"
+  # 历史数据保留天数
+  retention_days: 30
+
+# 日志配置
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  file: "./logs/trend_monitor.log"
+  max_size: "10MB"
+  backup_count: 5
+

@@ -1,0 +1,40 @@
+# 核心依赖
+requests>=2.31.0
+beautifulsoup4>=4.12.0
+playwright>=1.40.0
+selenium>=4.15.0
+
+# NLP和关键词提取
+keybert>=0.8.0
+yake>=0.4.8
+nltk>=3.8.1
+
+# Reddit API
+praw>=7.7.1
+
+# YouTube和Google Trends
+google-api-python-client>=2.100.0
+pytrends>=4.9.2
+
+# 数据处理
+pandas>=2.1.0
+numpy<2.0.0  # 兼容性：避免 NumPy 2.0 兼容性问题
+
+# 通知推送
+python-telegram-bot>=20.7
+discord.py>=2.3.0
+requests-toolbelt>=1.0.0
+
+# 工具库
+python-dotenv>=1.0.0
+schedule>=1.2.0
+loguru>=0.7.2
+pyyaml>=6.0.1
+
+# LLM 支持（可选，用于 meme 分类和选品分析）
+openai>=1.0.0  # OpenAI API（可选）
+google-generativeai>=0.3.0  # Google Gemini API（可选）
+
+# Discord 支持（可选）
+discord.py>=2.3.0  # 已在上面，这里只是标记
+
